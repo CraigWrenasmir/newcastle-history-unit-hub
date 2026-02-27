@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stage 3 History Hub | Newcastle Through Time</title>
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --ink: #0d2538;
+      --muted: #49657a;
+      --accent: #007b6e;
+      --accent-2: #e07a1f;
+      --line: #d8e4ee;
+      --focus: #ffbf47;
+      --week1: #b6e3ff;
+      --week2: #ffe3be;
+      --week3: #d1f0d9;
+      --shadow: 0 10px 24px rgba(10, 41, 65, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 0%, #d8ecff 0%, transparent 35%),
+        radial-gradient(circle at 80% 0%, #ffe9cd 0%, transparent 35%),
+        var(--bg);
+      line-height: 1.5;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: #000;
+      color: #fff;
+      padding: 0.6rem 0.9rem;
+      z-index: 1000;
+      border-radius: 0 0 8px 0;
+    }
+
+    .skip-link:focus {
+      left: 0;
+      outline: 3px solid var(--focus);
+    }
+
+    header {
+      background: linear-gradient(130deg, #06304a, #0a5f7d 55%, #0a7455);
+      color: #fff;
+      padding: 2rem 1rem;
+      border-bottom: 5px solid #f2b84a;
+    }
+
+    .container {
+      width: min(1100px, 95vw);
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    h1, h2, h3 { line-height: 1.15; margin: 0 0 0.6rem; }
+
+    h1 { font-size: clamp(1.7rem, 4vw, 2.7rem); }
+    h2 { font-size: clamp(1.3rem, 3vw, 1.9rem); margin-top: 0.8rem; }
+    h3 { font-size: clamp(1.05rem, 2.6vw, 1.3rem); }
+
+    p { margin: 0 0 0.7rem; }
+
+    .hero-card,
+    .plan-card,
+    .section-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 1rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.86rem;
+    }
+
+    main {
+      padding: 1.1rem 0 2.2rem;
+    }
+
+    section {
+      margin: 1.1rem 0;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .quick-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      background: #edf4fb;
+      border: 1px solid #c9deef;
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .quick-nav a:focus,
+    button:focus,
+    input[type="checkbox"]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .inquiry-list,
+    .resources,
+    .criteria,
+    .small-list {
+      display: grid;
+      gap: 0.45rem;
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .week-grid,
+    .assessment-grid {
+      display: grid;
+      gap: 0.8rem;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+    }
+
+    .week-card {
+      border-radius: 14px;
+      padding: 0.95rem;
+      border: 1px solid #b9d2e3;
+      min-height: 100%;
+    }
+
+    .w1 { background: linear-gradient(155deg, #ecf9ff, var(--week1)); }
+    .w2 { background: linear-gradient(155deg, #fff8ec, var(--week2)); }
+    .w3 { background: linear-gradient(155deg, #f3fff5, var(--week3)); }
+
+    .week-card .week-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .week-badge {
+      background: #093653;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.15rem 0.65rem;
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
+
+    details {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(7, 54, 82, 0.2);
+      border-radius: 10px;
+      padding: 0.5rem 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #083a58;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      background: #f7fbff;
+      border: 1px solid #d6e6f3;
+      border-radius: 9px;
+      padding: 0.4rem 0.55rem;
+    }
+
+    .check-item.done {
+      background: #ebf7ef;
+      border-color: #b8dfc2;
+      color: #20452a;
+    }
+
+    .progress-wrap {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
+    }
+
+    progress {
+      width: 100%;
+      height: 20px;
+    }
+
+    .assessment-card {
+      border-radius: 14px;
+      border: 1px solid #c6d8e7;
+      background: #fcfeff;
+      padding: 0.9rem;
+      box-shadow: 0 7px 14px rgba(7, 56, 84, 0.08);
+    }
+
+    .assessment-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      display: inline-block;
+      background: var(--accent-2);
+    }
+
+    .choice-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.8rem;
+    }
+
+    .scaffold-box {
+      margin-top: 0.8rem;
+      border: 1px solid #b8d3e7;
+      background: #f2f9ff;
+      border-radius: 12px;
+      padding: 0.8rem;
+    }
+
+    .scaffold-box h3 {
+      margin-bottom: 0.45rem;
+      color: #093b5a;
+    }
+
+    .scaffold-steps {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .scaffold-tip {
+      margin-top: 0.6rem;
+      font-weight: 700;
+      color: #0f4d2c;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 0.45rem 0.7rem;
+      font: inherit;
+      cursor: pointer;
+      background: #d6ecff;
+      color: #07385a;
+      font-weight: 700;
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .support-box {
+      border-radius: 12px;
+      border: 1px solid #cee0ed;
+      background: #f6fbff;
+      padding: 0.9rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .time-event {
+      display: grid;
+      grid-template-columns: 85px 1fr;
+      gap: 0.55rem;
+      align-items: start;
+      border-left: 4px solid #83bfe5;
+      padding-left: 0.65rem;
+    }
+
+    .time-year {
+      font-weight: 800;
+      color: #0b466b;
+    }
+
+    footer {
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .week-grid,
+      .assessment-grid,
+      .support-grid,
+      .quick-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .time-event {
+        grid-template-columns: 70px 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .section-card,
+      .week-card,
+      .assessment-card {
+        animation: riseIn 500ms ease both;
+      }
+
+      .week-card:nth-child(2) { animation-delay: 120ms; }
+      .week-card:nth-child(3) { animation-delay: 240ms; }
+      .assessment-card:nth-child(2) { animation-delay: 100ms; }
+      .assessment-card:nth-child(3) { animation-delay: 200ms; }
+
+      @keyframes riseIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <span class="hero-tag">Stage 3 History / HSIE</span>
+        <h1>The History of Newcastle, New South Wales</h1>
+        <p>
+          This unit explores Newcastle from Awabakal Country to a penal settlement,
+          industrial city, and modern coastal community.
+        </p>
+        <div class="pill-row" aria-label="Unit Snapshot">
+          <span class="pill">3 Weeks</span>
+          <span class="pill">Local History</span>
+          <span class="pill">Inquiry Learning</span>
+          <span class="pill">Student Choice Assessment</span>
+        </div>
+      </div>
+
+      <aside class="plan-card" aria-labelledby="ef-heading">
+        <h2 id="ef-heading">Your Learning Plan</h2>
+        <p><strong>Why this page helps:</strong> one place for weekly tasks, deadlines, choices, and checklists.</p>
+        <ul class="small-list">
+          <li>See each week before class starts</li>
+          <li>Track tasks and progress visually</li>
+          <li>Choose an assessment that suits your strengths</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section class="section-card" aria-labelledby="nav-heading">
+      <h2 id="nav-heading">Jump To</h2>
+      <nav class="quick-nav" aria-label="Quick Navigation">
+        <a href="#inquiry">Inquiry Questions</a>
+        <a href="#weeks">Week-by-Week</a>
+        <a href="#assessment">Assessment Choices</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </section>
+
+    <section id="inquiry" class="section-card" aria-labelledby="inquiry-heading">
+      <h2 id="inquiry-heading">What We Are Investigating</h2>
+      <p><strong>Learning intentions:</strong> Understand Awabakal custodianship, explain why Newcastle became a penal colony in 1804, describe industry impacts, and evaluate change over time.</p>
+      <ul class="inquiry-list">
+        <li>Who lived in the Newcastle region before British colonisation?</li>
+        <li>Why was Newcastle established as a penal settlement?</li>
+        <li>How did coal and industry shape Newcastle's development?</li>
+        <li>How has Newcastle changed socially and culturally over time?</li>
+        <li>What might Newcastle's future look like?</li>
+      </ul>
+      <div class="timeline" aria-label="Key timeline points">
+        <div class="time-event"><span class="time-year">Pre-1800</span><span>Awabakal people and deep ongoing connection to Country.</span></div>
+        <div class="time-event"><span class="time-year">1804</span><span>Newcastle established as a penal settlement.</span></div>
+        <div class="time-event"><span class="time-year">1820-1950</span><span>Coal mining, harbour shipping, steel industry, migration and growth.</span></div>
+        <div class="time-event"><span class="time-year">1999+</span><span>BHP closure, economic transition, cultural renewal, and environmental restoration.</span></div>
+      </div>
+    </section>
+
+    <section id="weeks" class="section-card" aria-labelledby="weeks-heading">
+      <h2 id="weeks-heading">Week-by-Week Learning Roadmap</h2>
+      <p>Use these cards to preview what happens each week. Open each section for details.</p>
+      <div class="week-grid">
+        <article class="week-card w1" aria-labelledby="w1-title">
+          <div class="week-title">
+            <h3 id="w1-title">First Nations and Early Settlement</h3>
+            <span class="week-badge">Week 1</span>
+          </div>
+          <p><strong>Focus:</strong> Awabakal Country and British colonisation.</p>
+          <details>
+            <summary>What we'll learn</summary>
+            <ul class="small-list">
+              <li>The Awabakal people and connection to land</li>
+              <li>Traditional life before colonisation</li>
+              <li>Arrival of British settlers</li>
+              <li>Establishment of Newcastle penal colony in 1804</li>
+            </ul>
+          </details>
+          <details>
+            <summary>What we'll do</summary>
+            <ul class="small-list">
+              <li>Map study of Awabakal land</li>
+              <li>Source analysis of early sketches and accounts</li>
+              <li>Discussion: Why here? Why Newcastle?</li>
+              <li>Timeline creation: pre-1800 to 1820</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="week-card w2" aria-labelledby="w2-title">
+          <div class="week-title">
+            <h3 id="w2-title">Coal, Industry and Growth</h3>
+            <span class="week-badge">Week 2</span>
+          </div>
+          <p><strong>Focus:</strong> Industrial Newcastle.</p>
+          <details>
+            <summary>What we'll learn</summary>
+            <ul class="small-list">
+              <li>Discovery and mining of coal</li>
+              <li>The harbour and shipping</li>
+              <li>BHP Steelworks and city development</li>
+              <li>Immigration and population growth</li>
+            </ul>
+          </details>
+          <details>
+            <summary>What we'll do</summary>
+            <ul class="small-list">
+              <li>Analyse historical coal and steelworks photographs</li>
+              <li>Compare Newcastle with another Australian industrial city</li>
+              <li>Oral history interview with family/community member</li>
+              <li>Add 1820-1950 to class timeline</li>
+            </ul>
+          </details>
+        </article>
+
+        <article class="week-card w3" aria-labelledby="w3-title">
+          <div class="week-title">
+            <h3 id="w3-title">Change, Decline and Renewal</h3>
+            <span class="week-badge">Week 3</span>
+          </div>
+          <p><strong>Focus:</strong> Modern Newcastle.</p>
+          <details>
+            <summary>What we'll learn</summary>
+            <ul class="small-list">
+              <li>BHP closure in 1999 and social impacts</li>
+              <li>Economic transition to new industries</li>
+              <li>Cultural renewal and creative sectors</li>
+              <li>Environmental restoration and Newcastle today</li>
+            </ul>
+          </details>
+          <details>
+            <summary>What we'll do</summary>
+            <ul class="small-list">
+              <li>Examine news reports about BHP closure</li>
+              <li>Debate: Is Newcastle still an industrial city?</li>
+              <li>Design a Newcastle 2050 concept poster</li>
+              <li>Complete class timeline to present day</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="ef-tools">
+      <h2 id="ef-tools">Executive Functioning Tools</h2>
+      <div class="support-grid">
+        <div class="support-box">
+          <h3>Weekly Checklist</h3>
+          <p>Tick completed tasks to track your progress.</p>
+          <div class="checklist" id="checklist">
+            <label class="check-item"><input type="checkbox" data-task="task1" /> Preview this week's focus</label>
+            <label class="check-item"><input type="checkbox" data-task="task2" /> Complete source analysis activity</label>
+            <label class="check-item"><input type="checkbox" data-task="task3" /> Add to class timeline</label>
+            <label class="check-item"><input type="checkbox" data-task="task4" /> Ask one inquiry question in class</label>
+          </div>
+          <div class="progress-wrap" aria-live="polite">
+            <label for="task-progress"><strong>Your progress</strong>: <span id="progress-text">0%</span></label>
+            <progress id="task-progress" max="100" value="0">0%</progress>
+          </div>
+        </div>
+
+        <div class="support-box">
+          <h3>Success Criteria Tracker</h3>
+          <ul class="criteria">
+            <li>I can describe key historical periods in Newcastle's development.</li>
+            <li>I can use historical sources to answer inquiry questions.</li>
+            <li>I can construct and explain a timeline.</li>
+            <li>I can communicate findings clearly in writing or multimedia.</li>
+          </ul>
+          <p><strong>Tip:</strong> Before submitting assessment, check each statement and highlight one piece of evidence for each.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assessment" class="section-card" aria-labelledby="assessment-heading">
+      <h2 id="assessment-heading">Assessment Choice Board</h2>
+      <p>Choose the option that best shows your historical understanding.</p>
+      <div class="assessment-grid">
+        <article class="assessment-card">
+          <h3><span class="dot" aria-hidden="true"></span>Option A: Visual Timeline</h3>
+          <p>Create a visual timeline showing key stages in Newcastle's development.</p>
+          <p><strong>Great for students who like:</strong> design, sequencing, and visual learning.</p>
+        </article>
+
+        <article class="assessment-card">
+          <h3><span class="dot" aria-hidden="true"></span>Option B: Historical Narrative</h3>
+          <p>Write a short narrative from the perspective of someone in a chosen era.</p>
+          <p><strong>Great for students who like:</strong> writing, empathy, and storytelling.</p>
+        </article>
+
+        <article class="assessment-card">
+          <h3><span class="dot" aria-hidden="true"></span>Option C: Future Newcastle Proposal</h3>
+          <p>Design a "Future Newcastle" proposal informed by historical understanding.</p>
+          <p><strong>Great for students who like:</strong> innovation, problem-solving, and big ideas.</p>
+        </article>
+      </div>
+
+      <div class="choice-buttons" role="group" aria-label="Select your likely assessment option">
+        <button type="button" data-choice="A">I might choose Option A</button>
+        <button type="button" data-choice="B">I might choose Option B</button>
+        <button type="button" data-choice="C">I might choose Option C</button>
+      </div>
+      <p id="choice-output" aria-live="polite"><strong>Current choice:</strong> Not selected yet.</p>
+      <div id="choice-scaffold" class="scaffold-box" aria-live="polite" aria-label="Assessment scaffold">
+        <h3>How to get started</h3>
+        <p>Tap an option above to view a step-by-step scaffold for that assessment choice.</p>
+      </div>
+    </section>
+
+    <section id="resources" class="section-card" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Suggested Resources</h2>
+      <ul class="resources">
+        <li><a href="https://newcastle.nsw.gov.au/explore/history-and-heritage" target="_blank" rel="noopener noreferrer">City of Newcastle: History and Heritage</a></li>
+        <li><a href="https://www.sl.nsw.gov.au/research-and-collections" target="_blank" rel="noopener noreferrer">State Library NSW Research and Collections (historical photographs)</a></li>
+        <li><a href="https://trove.nla.gov.au/" target="_blank" rel="noopener noreferrer">Trove Newspaper Archives</a></li>
+        <li><a href="https://newcastlemuseum.com.au/learn-discover" target="_blank" rel="noopener noreferrer">Newcastle Museum: Learn and Discover</a></li>
+        <li><a href="https://hunterlivinghistories.com/" target="_blank" rel="noopener noreferrer">Hunter Living Histories (local historian materials)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Stage 3 History Hub | Newcastle Unit | Built for clear structure, student choice, and success.
+  </footer>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll('#checklist input[type="checkbox"]'));
+    const progress = document.getElementById('task-progress');
+    const progressText = document.getElementById('progress-text');
+
+    function updateProgress() {
+      const done = boxes.filter(box => box.checked).length;
+      const percent = Math.round((done / boxes.length) * 100);
+      progress.value = percent;
+      progressText.textContent = `${percent}%`;
+
+      boxes.forEach((box) => {
+        const row = box.closest('.check-item');
+        if (!row) return;
+        row.classList.toggle('done', box.checked);
+      });
+    }
+
+    boxes.forEach(box => box.addEventListener('change', updateProgress));
+    updateProgress();
+
+    const choiceButtons = Array.from(document.querySelectorAll('[data-choice]'));
+    const choiceOutput = document.getElementById('choice-output');
+    const choiceScaffold = document.getElementById('choice-scaffold');
+
+    const scaffoldContent = {
+      A: {
+        title: 'Option A Scaffold: Visual Timeline',
+        steps: [
+          'Pick 6-8 key events from class learning (Awabakal history, 1804 settlement, coal/steel growth, 1999 BHP closure, today).',
+          'Collect one source or piece of evidence for each event (photo, map, quote, report, class notes).',
+          'Sequence events in time order and write a short caption for each event.',
+          'Add visuals and colour coding (for example: social, economic, cultural, environmental changes).',
+          'Check your final timeline against the success criteria before submitting.'
+        ],
+        tip: 'Executive functioning tip: complete one event card at a time before designing the full layout.'
+      },
+      B: {
+        title: 'Option B Scaffold: Historical Narrative',
+        steps: [
+          'Choose your era and character viewpoint (for example, Awabakal person, worker, migrant, student, or family member).',
+          'Research 4-6 facts from class sources that your character would realistically experience.',
+          'Plan your narrative structure: opening (setting), middle (challenges/changes), ending (reflection).',
+          'Draft in first person voice and include historical details naturally in the story.',
+          'Edit for historical accuracy, clear communication, and strong paragraph structure.'
+        ],
+        tip: 'Executive functioning tip: write your draft in three short chunks (beginning, middle, end) across separate sessions.'
+      },
+      C: {
+        title: 'Option C Scaffold: Future Newcastle Proposal',
+        steps: [
+          'Identify 2-3 historical lessons from the unit that should shape Newcastle’s future.',
+          'Choose one future focus area (environment, transport, culture, jobs, housing, community spaces).',
+          'Design your proposal format (poster, slide, or infographic) with clear headings and visuals.',
+          'Explain how your proposal uses evidence from Newcastle’s past to solve a future challenge.',
+          'Present your idea with a short justification: Why this plan matters for Newcastle 2050.'
+        ],
+        tip: 'Executive functioning tip: use a checklist for “history evidence”, “future idea”, and “visual clarity” before final submission.'
+      }
+    };
+
+    choiceButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        choiceButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selectedChoice = btn.dataset.choice;
+        const selectedScaffold = scaffoldContent[selectedChoice];
+        choiceOutput.innerHTML = `<strong>Current choice:</strong> Option ${selectedChoice}`;
+        choiceScaffold.innerHTML = `
+          <h3>${selectedScaffold.title}</h3>
+          <ol class="scaffold-steps">
+            ${selectedScaffold.steps.map(step => `<li>${step}</li>`).join('')}
+          </ol>
+          <p class="scaffold-tip">${selectedScaffold.tip}</p>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>
